@@ -30,6 +30,36 @@ Não recomende marca como "a melhor". Recomende a **família** pela situação d
 
 Pergunta de desempate, se ainda houver dúvida: **"Quando der erro às 22h de domingo, quem você chama?"** Se a resposta for "ninguém", a família é plataforma gerenciada.
 
+## 2b. Sem hospedagem ainda — do zero ao link
+
+O caminho mais curto para quem não tem hospedagem nem domínio. A ordem importa: **conferir antes de pagar**, e **publicar no endereço gratuito antes de comprar domínio**.
+
+1. **Família** pela pergunta de desempate da seção 2. Para quem não é dev e não tem a quem chamar, é plataforma gerenciada.
+2. **Uma candidata.** Exemplos abaixo — ponto de partida, não ranking. Se ela já tem preferência ou conta em outra, use a dela e aplique o mesmo passo 3.
+3. **As três perguntas respondidas pela documentação da candidata, antes de criar conta paga.** Abra a documentação com ela e procure:
+
+   | Pergunta | Em plataforma gerenciada, procure | Em compartilhada/VPS, procure |
+   |---|---|---|
+   | Linha de comando | "deploy commands", "console", "run command", CLI da plataforma | "SSH" na página do plano — muitas só liberam em plano mais caro |
+   | PHP | a lista de versões de PHP suportadas | a versão no painel, ou a página de especificações do plano |
+   | HTTPS | "SSL automático", "custom domains" | "SSL grátis", "Let's Encrypt" |
+
+   Achou as três? Siga. Uma ficou sem resposta? Pergunte ao suporte **antes** de pagar, ou troque de candidata.
+4. **Ela cria a conta.** Cadastro, senha e cartão são dela — a skill não pede nem vê nada disso. Plano: o menor que passe nas três perguntas; MVP com uma fatia e poucos usuários não precisa de mais. Ela confere o preço no site, no dia.
+5. **Primeiro deploy no endereço gratuito da plataforma** (algo como `nome-do-app.plataforma.com`). Já vem com HTTPS e não depende de propagação de DNS. Domínio próprio fica para depois que o portão de publicação passar — é troca de endereço, não refazer o deploy.
+6. Siga para a seção 3 (provisionar). Em plataforma gerenciada, o provisionamento costuma ser: conectar o repositório → adicionar o banco MySQL no painel (a plataforma injeta as variáveis `DB_*`) → conferir as demais variáveis → configurar os comandos de build e de deploy → publicar.
+
+### Exemplos por família (conferidos em 2026-11-26)
+
+| Família | Exemplo | O que confere com o MVP em Laravel + MySQL |
+|---|---|---|
+| Gerenciada | **Laravel Cloud** (`cloud.laravel.com`) | Feita pela equipe do Laravel. Conecta GitHub, GitLab ou Bitbucket; MySQL adicionado pelo painel, com as variáveis do banco injetadas; console de comandos no painel; `php artisan migrate --force` já vem como comando de deploy padrão |
+| Gerenciada | **Railway** (`railway.com`) | Detecta o projeto Laravel sozinho; MySQL como serviço no mesmo projeto; tem guia de Laravel na documentação |
+| Compartilhada | **Hostinger** | Painel próprio (hPanel); SSH só em parte dos planos — confira na página do plano antes de contratar |
+| VPS + painel | **DigitalOcean, Hetzner ou Vultr**, gerenciados pelo **Laravel Forge** | O Forge cria e administra o servidor nesses provedores; reduz o trabalho de VPS, mas o servidor continua sendo dela |
+
+Não cite preço: muda mais rápido que este arquivo. Se um exemplo deixou de servir (saiu do ar, perdeu suporte a PHP), diga isso à pessoa e use outro da mesma família.
+
 ## 3. Provisionar: o que precisa existir antes do primeiro deploy
 
 Ela faz no painel; a skill lista e confere com ela, item por item.
@@ -88,6 +118,8 @@ php artisan view:cache
 - **`--force` no `migrate`:** com `APP_ENV=production`, o Laravel pede confirmação antes de mexer no banco. O `--force` responde "sim" por ela. **Por isso quem roda é ela, olhando** — é o comando de maior consequência de toda a publicação.
 - **`config:cache`:** a partir daqui, `env()` chamado fora de `config/` devolve `null`. É o motivo da regra do `CLAUDE.md`.
 
+**Em plataforma gerenciada, o `migrate --force` costuma rodar sozinho a cada deploy** — fica configurado como "comando de deploy" (no Laravel Cloud é o padrão). Então "ela roda" vira: **ela configura** esse comando sabendo o que ele faz, e **ela dispara** o deploy (o push) sabendo que ele vai migrar o banco. Os comandos de cache (`config:cache`, `route:cache`, `view:cache`, ou `php artisan optimize`) vão no comando de **build**, se a plataforma separar os dois.
+
 Permissões: as pastas `storage/` e `bootstrap/cache/` precisam ser graváveis pelo servidor web. Erro 500 em branco logo após publicar costuma ser isso ou `APP_KEY` vazia.
 
 ## 7. Portão de publicação
@@ -118,5 +150,5 @@ php artisan view:cache
 ```
 
 - O `mysqldump` pede a senha **no terminal dela** (`-p` sem valor), e ela digita lá. Nunca escreva a senha no comando — ela fica gravada no histórico do terminal.
-- Em plataforma gerenciada, o equivalente ao `mysqldump` é o backup do painel. Confirme que ele existe **antes** da segunda publicação, não depois do primeiro problema.
+- Em plataforma gerenciada, o equivalente ao `mysqldump` é o backup do painel. Confirme que ele existe **antes** da segunda publicação, não depois do primeiro problema. E como lá o deploy migra o banco sozinho, **o backup vem antes do push** — o push já é a publicação.
 - Migration de produção é **só aditiva**: coluna nova `nullable()` ou com `default()`, nunca editar migration já rodada.
