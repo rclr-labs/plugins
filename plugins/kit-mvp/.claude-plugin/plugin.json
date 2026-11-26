@@ -1,6 +1,6 @@
 {
   "name": "kit-mvp",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Da ideia ao MVP funcional em Laravel + MySQL com Claude Code: escopo cortado, modelo de dados, construcao em fatias verticais testadas e handover que o time de desenvolvimento adota em vez de reescrever.",
   "author": {
     "name": "RCLR Labs",

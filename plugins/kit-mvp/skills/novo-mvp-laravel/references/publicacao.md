@@ -35,7 +35,7 @@ Pergunta de desempate, se ainda houver dúvida: **"Quando der erro às 22h de do
 Ela faz no painel; a skill lista e confere com ela, item por item.
 
 - [ ] **Banco MySQL criado** — nome do banco, usuário e senha. **Ela guarda; a IA não vê.**
-- [ ] **Endereço** — domínio ou subdomínio (`mvp.seudominio.com.br`) apontando para a hospedagem, ou o endereço gratuito que a plataforma dá
+- [ ] **Endereço** — domínio ou subdomínio (`mvp.seudominio.com.br`) apontando para a hospedagem, ou o endereço gratuito que a plataforma dá. Domínio próprio leva de minutos a horas para valer (propagação de DNS), e o certificado HTTPS só sai depois: faça isso **com um dia de folga**, ou publique primeiro no endereço da plataforma
 - [ ] **HTTPS ativo** nesse endereço — abrir com `https://` e ver o cadeado
 - [ ] **PHP na versão certa** — `php -v` no servidor bate com o `composer.json`
 - [ ] **Extensões do PHP que o Laravel exige** — `php -m` no servidor deve listar, entre outras, `pdo_mysql`, `mbstring`, `openssl`, `tokenizer`, `xml`, `ctype`, `fileinfo`. Falta de extensão aparece como erro de `composer install`
@@ -60,6 +60,8 @@ Se o código usa alguma variável a mais (chave de serviço externo, por exemplo
 
 ## 5. Como o código chega lá
 
+**Antes de tudo: existe repositório?** `git status` e `git remote -v`. Se o projeto nunca virou repositório (o `composer create-project` não cria um), comece por `git init`, primeiro commit, e um repositório **privado** criado por ela no GitHub ou similar — privado porque o código é dela, e o histórico pode ter coisa que ninguém lembrou de tirar.
+
 **Preferência: git.** O código vai para o repositório (GitHub ou similar), e a hospedagem puxa de lá — a plataforma gerenciada conecta o repositório direto; na compartilhada e na VPS, `git clone` uma vez e `git pull` nas próximas.
 
 **Por que git e não upload de pasta:** com git, "o que está publicado" é um commit identificável. Com upload, ninguém sabe ao certo qual versão está no ar, e voltar atrás vira adivinhação.
@@ -81,6 +83,7 @@ php artisan route:cache
 php artisan view:cache
 ```
 
+- **`key:generate` em plataforma gerenciada:** não há `.env` no servidor para o comando escrever. Gere na máquina dela com `php artisan key:generate --show` — o comando só imprime a chave, sem gravar — e ela cola **no painel**, nunca no chat.
 - **`--no-dev`:** ferramentas de teste e depuração não vão para produção — menos código exposto, instalação menor.
 - **`--force` no `migrate`:** com `APP_ENV=production`, o Laravel pede confirmação antes de mexer no banco. O `--force` responde "sim" por ela. **Por isso quem roda é ela, olhando** — é o comando de maior consequência de toda a publicação.
 - **`config:cache`:** a partir daqui, `env()` chamado fora de `config/` devolve `null`. É o motivo da regra do `CLAUDE.md`.
