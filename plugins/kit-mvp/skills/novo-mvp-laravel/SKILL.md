@@ -16,7 +16,7 @@ Conduz da ideia a um MVP **entregável** em Laravel + MySQL: construído em fati
 Antes de qualquer pergunta, verifique se existe `docs/mvp/01-escopo.md` no projeto atual.
 
 - **Não existe** → é um MVP novo. Siga para a Pré-checagem, depois Fase 0.
-- **Existe, e a pessoa pediu para publicar** ("publicar o MVP", "colocar no ar", "escolher hospedagem") → leia os mesmos arquivos e vá **direto para a Fase 4b**. Se `docs/mvp/05-publicacao.md` já existir, é uma **republicação**: siga a seção "Como republicar" dele.
+- **Existe, e a pessoa pediu para publicar** ("publicar o MVP", "colocar no ar", "escolher hospedagem") → leia `docs/mvp/01-escopo.md`, `docs/mvp/02-modelo.md` e `docs/mvp/03-fatias.md` e vá **direto para a Fase 4b**. Se `docs/mvp/05-publicacao.md` já existir, é uma **republicação**: siga a seção "Como republicar" dele.
 - **Existe, e o pedido não é publicar** → é um MVP em andamento. Leia `docs/mvp/01-escopo.md`, `docs/mvp/02-modelo.md` e `docs/mvp/03-fatias.md`; diga em três linhas onde o MVP parou e qual é a próxima fatia; vá **direto para a Fase 4**. Não recalibre e não reescreva o escopo.
 
 Se a pessoa pedir explicitamente para refazer o escopo, trate como MVP novo — mas avise antes que isso sobrescreve `01-escopo.md` e peça confirmação.
