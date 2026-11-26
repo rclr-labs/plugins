@@ -78,10 +78,11 @@ críticos desses documentos"*, *"montar os casos de teste a partir dos requisito
 
 Da ideia ao MVP funcional em Laravel + MySQL. Corta o escopo, define o modelo de
 dados antes da primeira migration, escreve o `CLAUDE.md` do projeto, constrói em
-fatias verticais testadas e termina com um documento de handover que o time de
-desenvolvimento adota em vez de reescrever.
+fatias verticais testadas, ajuda a escolher a hospedagem e publicar, e termina com
+um documento de handover que o time de desenvolvimento adota em vez de reescrever.
 
-Dispara com *"quero começar um MVP novo"*; retoma com *"vamos continuar o MVP"*.
+Dispara com *"quero começar um MVP novo"*; retoma com *"vamos continuar o MVP"*;
+publica com *"publicar o MVP"*.
 
 ### dev-squad
 

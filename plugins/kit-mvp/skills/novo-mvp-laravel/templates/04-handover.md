@@ -22,6 +22,10 @@ php artisan migrate --seed
 php artisan serve
 ```
 
+## Onde está publicado
+
+[Endereço público e hospedagem. Ver `05-publicacao.md` para variáveis de produção e o roteiro de republicação.]
+
 ## Stack e versões
 
 Laravel [versão] · PHP [versão] · MySQL [versão] · [front]

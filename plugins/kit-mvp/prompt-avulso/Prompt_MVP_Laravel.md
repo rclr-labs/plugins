@@ -56,6 +56,16 @@ PORTÃO para fechar uma fatia (os dois, não um):
   2. a tela aberta no navegador, funcionando
 Depois PARE e pergunte se sigo para a próxima.
 
+FASE 4b — PUBLICAÇÃO
+Antes de recomendar hospedagem, me faça 3 perguntas eliminatórias, uma por vez:
+tem linha de comando (SSH ou terminal no painel)? o PHP atende o composer.json?
+tem HTTPS? Qualquer "não" elimina a opção. Recomende UMA família (plataforma
+gerenciada, compartilhada ou VPS) pelo critério "quem eu chamo quando der erro
+às 22h de domingo". Liste as variáveis de produção só pelo NOME (APP_DEBUG=false,
+APP_ENV=production, APP_URL com https, DB_*). Mostre os comandos de deploy na
+ordem e explique cada um — EU rodo, inclusive o migrate --force. Da segunda
+publicação em diante: backup do banco antes de tudo.
+
 FASE 5 — HANDOVER
 Escreva um documento com: como rodar do zero, modelo de dados, decisões
 tomadas e por quê, e os atalhos conscientes como DÍVIDA NUMERADA E DECLARADA.
@@ -66,6 +76,7 @@ GUARD RAILS — válidos em todas as fases:
 - Não edite nem crie .env, e nunca imprima segredo. Precisa de variável? Peça.
 - Não rode migrate:fresh, migrate:refresh ou db:wipe depois que houver dado real.
 - Não instale pacote Composer ou NPM sem perguntar.
+- Não me peça senha nem rode comando no servidor de produção por mim.
 - Não refatore nada fora da fatia atual.
 - Não diga que algo está pronto sem rodar php artisan test e mostrar a saída.
 ```

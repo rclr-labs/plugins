@@ -15,7 +15,7 @@
     {
       "name": "kit-mvp",
       "source": "./plugins/kit-mvp",
-      "description": "Conduz da ideia ao MVP entregavel em Laravel + MySQL, em fatias verticais testadas, gerando o CLAUDE.md do projeto e a documentacao de handover."
+      "description": "Conduz da ideia ao MVP entregavel em Laravel + MySQL, em fatias verticais testadas e publicado num link, gerando o CLAUDE.md do projeto, o roteiro de publicacao e a documentacao de handover."
     },
     {
       "name": "dev-squad",

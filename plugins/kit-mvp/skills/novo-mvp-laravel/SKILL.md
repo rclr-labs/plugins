@@ -1,11 +1,11 @@
 ---
 name: novo-mvp-laravel
-description: This skill should be used when the user wants to "começar um MVP novo", "criar um MVP", "novo MVP em Laravel", "vamos continuar o MVP", "retomar o MVP", "próxima fatia do MVP", "fechar o MVP" or "fazer o handover do MVP". Conduz da ideia até um MVP entregável em Laravel + MySQL, construído em fatias verticais testadas, gerando o CLAUDE.md do projeto e a documentação de handover para o time de desenvolvimento.
+description: This skill should be used when the user wants to "começar um MVP novo", "criar um MVP", "novo MVP em Laravel", "vamos continuar o MVP", "retomar o MVP", "próxima fatia do MVP", "publicar o MVP", "colocar o MVP no ar", "escolher hospedagem", "configurar a hospedagem do MVP", "fechar o MVP" or "fazer o handover do MVP". Conduz da ideia até um MVP entregável em Laravel + MySQL, construído em fatias verticais testadas e publicado num link, gerando o CLAUDE.md do projeto, o roteiro de publicação e a documentação de handover para o time de desenvolvimento.
 ---
 
 # Novo MVP em Laravel
 
-Conduz da ideia a um MVP **entregável** em Laravel + MySQL: construído em fatias verticais testadas, com um `CLAUDE.md` de projeto e documentação de handover que o time de desenvolvimento consiga adotar em vez de reescrever.
+Conduz da ideia a um MVP **entregável** em Laravel + MySQL: construído em fatias verticais testadas, publicado num link que outra pessoa abre, com um `CLAUDE.md` de projeto e documentação de handover que o time de desenvolvimento consiga adotar em vez de reescrever.
 
 **Quem usa:** a pessoa que constrói o MVP, que pode não ser desenvolvedora. Fale sempre em português, sem jargão desnecessário, e explique o *porquê* de cada regra quando ela aparecer pela primeira vez.
 
@@ -17,6 +17,7 @@ Antes de qualquer pergunta, verifique se existe `docs/mvp/01-escopo.md` no proje
 
 - **Não existe** → é um MVP novo. Siga para a Pré-checagem, depois Fase 0.
 - **Existe** → é um MVP em andamento. Leia `docs/mvp/01-escopo.md`, `docs/mvp/02-modelo.md` e `docs/mvp/03-fatias.md`; diga em três linhas onde o MVP parou e qual é a próxima fatia; vá **direto para a Fase 4**. Não recalibre e não reescreva o escopo.
+- **Existe, e a pessoa pediu para publicar** ("publicar o MVP", "colocar no ar", "escolher hospedagem") → leia os mesmos arquivos e vá **direto para a Fase 4b**. Se `docs/mvp/05-publicacao.md` já existir, é uma **republicação**: siga a seção "Como republicar" dele.
 
 Se a pessoa pedir explicitamente para refazer o escopo, trate como MVP novo — mas avise antes que isso sobrescreve `01-escopo.md` e peça confirmação.
 
@@ -106,13 +107,35 @@ Este é o arquivo de maior alavancagem de todo o MVP: é o único que o Claude C
 3. **Portão de fatia** — os dois, não um:
    - `php artisan test` verde. Rode e **mostre a saída**.
    - A tela aberta no navegador, funcionando. Diga à pessoa qual URL abrir.
-4. Marque a fatia como concluída em `03-fatias.md`, **pare**, e pergunte se quer seguir para a próxima. Nunca encadeie duas fatias sem passar por aqui.
+4. Marque a fatia como concluída em `03-fatias.md`, **pare**, e pergunte se quer seguir para a próxima — ou, se for a primeira fatia fechada e o MVP ainda não estiver no ar, se quer publicar agora (Fase 4b). Nunca encadeie duas fatias sem passar por aqui.
+
+## Fase 4b — Publicação → `docs/mvp/05-publicacao.md`
+
+Rode quando a pessoa pedir para publicar, ou quando a primeira fatia fechar e ela quiser mostrar para alguém. Não espere todas as fatias: **publicado é o único estado em que o MVP pode ser testado por outra pessoa**, e publicar cedo, com pouco dado, é quando errar custa menos.
+
+O conteúdo de apoio está em `references/publicacao.md` (nesta pasta de skill). Leia antes de começar.
+
+**Divisão de papéis — diga isso a ela no início, com o porquê:** a skill recomenda, confere e escreve o roteiro; **quem entra no painel, digita senha e roda o comando que mexe no banco de produção é ela.** Quem opera a hospedagem depois que a mentoria, o curso ou o colega acabar é ela — e só opera bem o que já fez com as próprias mãos.
+
+1. **Pré-portão.** Rode `php artisan test` e mostre a saída. Vermelho → não publique; volte à Fase 4. Publicar código quebrado transforma o primeiro teste com usuário num teste de paciência.
+2. **`AskUserQuestion`** — "Você já tem uma hospedagem para este MVP?"
+   - `Sim, já tenho` → passo 3.
+   - `Ainda não` → passo 4.
+3. **As três perguntas eliminatórias**, uma por vez (seção 1 da referência): linha de comando, versão do PHP, HTTPS. Antes da segunda, leia o `"php"` exigido no `composer.json` e diga o número. Peça a **evidência** de cada resposta — a saída de `php -v` no servidor, o print do painel — e não aceite "acho que sim". Qualquer "não" → **pare**, explique o que ela impede e recomende trocar de hospedagem ou de plano; siga para o passo 4.
+4. **Recomende a família** (seção 2 da referência) com uma `AskUserQuestion`: "Quando der erro às 22h de domingo, quem você chama?" — `Ninguém, sou eu` → plataforma gerenciada · `Tenho alguém técnico` → gerenciada ou VPS, ela escolhe · `Já tenho compartilhada que passou nas três perguntas` → compartilhada. Dê **uma** recomendação, com o porquê em uma frase. Cite exemplos só como ponto de partida, sem preço: preço e plano mudam, e ela confere no site no dia. Ela contrata; depois, volte ao passo 3 com a escolhida.
+5. **Provisionar** (seção 3): percorra o checklist com ela, item por item, e marque só o que ela confirmar com evidência. O item da raiz pública em `public/` não é detalhe — explique o porquê (o `.env` exposto).
+6. **Variáveis de produção** (seção 4): mostre a tabela com os **nomes** e o valor esperado. Ela preenche no painel ou no `.env` do servidor. Se ela colar senha ou o `.env` no chat, diga que não precisava, não repita o valor, e recomende trocar essa senha.
+7. **Código no servidor** (seção 5): confira `.env` e `/vendor` no `.gitignore`, faça o commit e o push com ela, e oriente a hospedagem a puxar do repositório. Se o projeto usa Vite e o servidor não tem Node, combine onde roda o `npm run build`.
+8. **Primeiro deploy** (seção 6): mostre os comandos na ordem e explique cada um em uma frase. **Ela roda** — no terminal do servidor ou no campo de deploy da plataforma — e cola a saída de volta. Para o `migrate --force`, diga antes o que ele vai fazer no banco e espere ela confirmar que entendeu.
+9. **Portão de publicação** (seção 7): os oito itens, cada um com evidência. O "outra pessoa, outro aparelho, outra rede" não se dispensa: é ele que pega o link que só funciona na máquina dela.
+10. **Grave `docs/mvp/05-publicacao.md`** a partir de `templates/05-publicacao.md`, com o roteiro de republicação já preenchido para a hospedagem escolhida. Atalhos (backup manual, build enviado à mão) entram na dívida de publicação — e depois no `04-handover.md`.
+11. **Diga a regra que passa a valer a partir de agora:** existe dado real do outro lado. Antes de toda republicação, backup; toda migration, só aditiva; `migrate:fresh` nunca mais.
 
 ## Fase 5 — Handover → `docs/mvp/04-handover.md`
 
 Rode quando as fatias acabarem, ou quando a pessoa pedir ("fechar o MVP", "fazer o handover").
 
-1. Preencha `templates/04-handover.md`: como rodar o projeto do zero, o modelo de dados final, as decisões tomadas e o porquê.
+1. Preencha `templates/04-handover.md`: como rodar o projeto do zero, o modelo de dados final, as decisões tomadas e o porquê. Se `05-publicacao.md` existir, aponte para ele na seção "Onde está publicado" e traga a dívida de publicação para a dívida declarada.
 2. **Atalhos conscientes viram dívida numerada e declarada** — incluindo o que ficou de fora na Fase 1 e a recusa de pacote na Fase 3. Um desenvolvedor sênior aceita "envio de e-mail síncrono, sem fila — dívida nº 3"; o que ele rejeita é descobrir isso sozinho em produção.
 3. Se o modo handover estiver **ligado**, acrescente a seção "O que falta para produção" e rode `php artisan test` uma última vez, colando a saída no documento como prova de que a suíte passa.
 
@@ -122,5 +145,6 @@ Rode quando as fatias acabarem, ou quando a pessoa pedir ("fechar o MVP", "fazer
 - **Nunca** edite nem crie `.env`, e nunca imprima segredo. Precisa de variável nova? Peça para a pessoa adicionar e referencie via `config()`.
 - **Nunca** rode `migrate:fresh`, `migrate:refresh` ou `db:wipe` depois que houver dado real.
 - **Nunca** instale pacote Composer ou NPM sem perguntar.
+- **Nunca** entre no servidor de produção, peça senha ou rode `migrate --force` pela pessoa. A skill mostra o comando e explica; ela roda. Em produção, um comando errado apaga dado de outra pessoa.
 - **Nunca** refatore o que não faz parte da fatia atual.
 - **Nunca** afirme que algo está pronto sem rodar `php artisan test` e mostrar a saída. A falha mais cara num MVP não é o bug — é um "pronto" sobre algo que nunca rodou, descoberto na frente do usuário-teste.

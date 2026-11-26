@@ -6,7 +6,7 @@ Este repo **não é** um projeto Laravel. Ele empacota a skill `novo-mvp-laravel
 
 | Caminho | Papel |
 |---|---|
-| `skills/novo-mvp-laravel/SKILL.md` | O orquestrador: Passo 0, pré-checagem e Fases 0–5 |
+| `skills/novo-mvp-laravel/SKILL.md` | O orquestrador: Passo 0, pré-checagem e Fases 0–5 (com a 4b, publicação) |
 | `skills/novo-mvp-laravel/templates/` | Arquivos que a skill preenche no projeto do usuário |
 | `skills/novo-mvp-laravel/references/` | Conteúdo denso que a skill lê sob demanda |
 | `.claude-plugin/plugin.json` | Manifesto do plugin (auto-descobre `skills/`) |
@@ -28,6 +28,8 @@ Este repo **não é** um projeto Laravel. Ele empacota a skill `novo-mvp-laravel
 - Skill, não boilerplate Laravel: boilerplate amarra numa versão do framework e envelhece.
 - Cobertura de testes por **regra estrutural**, sem percentual: medir cobertura em PHP exige PCOV ou Xdebug, e percentual global premia teste decorativo sobre código de cola.
 - Teste dividido pelo que a classe toca (`tests/Unit/` para cálculo puro, `tests/Feature/` para o que toca o banco): a regra sem essa divisão quebra com `A facade root has not been set`.
+- **Publicação entrou como Fase 4b, sem renumerar** (2026-11-26). Renumerar o handover de Fase 5 para 6 cascatearia por todo material que cita as fases. Pelo mesmo motivo o artefato é `05-publicacao.md`, mesmo nascendo antes do `04-handover.md`.
+- **Na publicação a skill guia, não executa.** Não entra no servidor, não lê senha, não roda `migrate --force`: quem opera a hospedagem depois é a pessoa, e o comando de maior consequência ela precisa ter rodado com as próprias mãos. Hospedagem é recomendada por **família** (gerenciada, compartilhada, VPS), nunca por marca nem preço — os dois envelhecem.
 - `locale => pt_BR` **não** traduz validação sozinho — exige `laravel-lang/lang`, e instalar pacote exige permissão.
 
 Spec completo do desenho: repositório interno de consultoria da RCLR Labs.
